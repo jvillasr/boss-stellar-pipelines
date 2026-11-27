@@ -1,0 +1,401 @@
+{
+  "copied_at_utc": "2026-11-27T11:42:23+00:00",
+  "normalisation_upstream": "mwgroup-binary-stars/HotStarsBOSS",
+  "normalisation_ref": "local develop",
+  "normalisation_commit": "cc2172074873dd4ca29e0d5dde6eaea926b81499",
+  "normalisation_upstream_state": "clean working tree, six commits ahead of recorded origin/develop",
+  "membership_and_rv_upstream": "multiplicity_paper",
+  "files": [
+    {
+      "tool": "normalisation",
+      "source": "code/normalise_boss_spectra.py",
+      "sha256": "4cd9dd42ed28279154d58e23253a21ed61ce72a1d6a09da3e84f9da8040df806",
+      "commit": "cc2172074873dd4ca29e0d5dde6eaea926b81499",
+      "destination": "src/boss_stellar_pipelines/normalisation/normalise_boss_spectra.py"
+    },
+    {
+      "tool": "normalisation",
+      "source": "code/boss_normalisation.py",
+      "sha256": "6719aaca1493ef06071a3a1d5d0de465bf44cdc4713397db87231bdaaa03726c",
+      "commit": "cc2172074873dd4ca29e0d5dde6eaea926b81499",
+      "destination": "src/boss_stellar_pipelines/normalisation/boss_normalisation.py"
+    },
+    {
+      "tool": "normalisation",
+      "source": "code/boss_balmer_continuum.py",
+      "sha256": "9a4fc7e136776286c1eccaa1614acfa499dd1ee81fe329fedd62a788986e2307",
+      "commit": "cc2172074873dd4ca29e0d5dde6eaea926b81499",
+      "destination": "src/boss_stellar_pipelines/normalisation/boss_balmer_continuum.py"
+    },
+    {
+      "tool": "normalisation",
+      "source": "code/boss_blue_continuum.py",
+      "sha256": "32173154170e72221e7a714c2ade644be165e5be6ede7a7811d23d7a383e9e01",
+      "commit": "cc2172074873dd4ca29e0d5dde6eaea926b81499",
+      "destination": "src/boss_stellar_pipelines/normalisation/boss_blue_continuum.py"
+    },
+    {
+      "tool": "normalisation",
+      "source": "code/boss_continuum_recovery.py",
+      "sha256": "04b7c0858a0f8b5792e199545e5562ab259be271d506f1ca5f6f7cc5a4524187",
+      "commit": "cc2172074873dd4ca29e0d5dde6eaea926b81499",
+      "destination": "src/boss_stellar_pipelines/normalisation/boss_continuum_recovery.py"
+    },
+    {
+      "tool": "normalisation",
+      "source": "code/boss_pixel_masks.py",
+      "sha256": "3e82be0d122faeb61e0a92dc9bf6987ef5fc20cff4c5a591a8d43ab4b898263d",
+      "commit": "cc2172074873dd4ca29e0d5dde6eaea926b81499",
+      "destination": "src/boss_stellar_pipelines/normalisation/boss_pixel_masks.py"
+    },
+    {
+      "tool": "normalisation",
+      "source": "code/boss_spectral_steps.py",
+      "sha256": "85a6c8586da94cc11ec81b77dafd00f92d14bfbd052192172f0f1f922b1070d1",
+      "commit": "cc2172074873dd4ca29e0d5dde6eaea926b81499",
+      "destination": "src/boss_stellar_pipelines/normalisation/boss_spectral_steps.py"
+    },
+    {
+      "tool": "normalisation",
+      "source": "code/boss_short_continuum.py",
+      "sha256": "ca698940ba0f26ba15bac3e2c23796294468fe45c039c233339a916ca082f635",
+      "commit": "cc2172074873dd4ca29e0d5dde6eaea926b81499",
+      "destination": "src/boss_stellar_pipelines/normalisation/boss_short_continuum.py"
+    },
+    {
+      "tool": "normalisation",
+      "source": "code/boss_hdelta_star.py",
+      "sha256": "b01742d566032932b3e067cec8a2bf1d5015f97a7e6973108b42fa0b4364edbc",
+      "commit": "cc2172074873dd4ca29e0d5dde6eaea926b81499",
+      "destination": "src/boss_stellar_pipelines/normalisation/boss_hdelta_star.py"
+    },
+    {
+      "tool": "normalisation",
+      "source": "code/apply_hdelta_bridge.py",
+      "sha256": "225d50c92c1dd98873292d20f774fc6249cc29967c3c4a8efba75bfc42d61a25",
+      "commit": "cc2172074873dd4ca29e0d5dde6eaea926b81499",
+      "destination": "src/boss_stellar_pipelines/normalisation/apply_hdelta_bridge.py"
+    },
+    {
+      "tool": "normalisation",
+      "source": "tests/test_apply_hdelta_bridge.py",
+      "sha256": "be31612454b01bcc149a2db3078022d3818f1d888503925443980b30dbe32cb9",
+      "commit": "cc2172074873dd4ca29e0d5dde6eaea926b81499",
+      "destination": "tests/test_apply_hdelta_bridge.py"
+    },
+    {
+      "tool": "normalisation",
+      "source": "tests/test_continuum_repairs.py",
+      "sha256": "8b90ca993fb62811357eec512b7425d73afa16ac9a948579aa8b20a6c920ef84",
+      "commit": "cc2172074873dd4ca29e0d5dde6eaea926b81499",
+      "destination": "tests/test_continuum_repairs.py"
+    },
+    {
+      "tool": "normalisation",
+      "source": "tests/test_hdelta_star.py",
+      "sha256": "c61b425ee027af4bdfb3951367f38074c5db07b0c3c0a557d46c4682b51911ff",
+      "commit": "cc2172074873dd4ca29e0d5dde6eaea926b81499",
+      "destination": "tests/test_hdelta_star.py"
+    },
+    {
+      "tool": "normalisation",
+      "source": "tests/test_patch_interactions.py",
+      "sha256": "27cac9ba230a821d640abc88dc2a4a6b3c8bae8d5ee81dba1a0487f81a180b42",
+      "commit": "cc2172074873dd4ca29e0d5dde6eaea926b81499",
+      "destination": "tests/test_patch_interactions.py"
+    },
+    {
+      "tool": "normalisation",
+      "source": "tests/test_ws0_followup.py",
+      "sha256": "153f67024a0770451b2cee080d9819a19c16faa18ffb4cde8121ef779df10538",
+      "commit": "cc2172074873dd4ca29e0d5dde6eaea926b81499",
+      "destination": "tests/test_ws0_followup.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/scripts/build_epoch_outlier_classifier_v32.py",
+      "sha256": "f8ea38d412c08d94df99118082bbbb7b2cc7da228636e0fa504e86b193cf02ae",
+      "source_mtime_utc": "2026-11-25T16:48:54.957686+00:00",
+      "destination": "src/boss_stellar_pipelines/rv/build_epoch_outlier_classifier_v32.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/scripts/build_epoch_outlier_classifier_v3.py",
+      "sha256": "4ba10daf4a6f08b28745cfb585c53497a8a160cb43ff89385e99a360ab9db15f",
+      "source_mtime_utc": "2026-11-16T13:19:18.723543+00:00",
+      "destination": "src/boss_stellar_pipelines/rv/build_epoch_outlier_classifier_v3.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/scripts/build_epoch_outlier_classifier_v2.py",
+      "sha256": "56e176ab76938f13c94c988805b5456e072b3118b41abbb851eff372a49e9745",
+      "source_mtime_utc": "2026-11-16T13:19:18.529654+00:00",
+      "destination": "src/boss_stellar_pipelines/rv/build_epoch_outlier_classifier_v2.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/scripts/check_saved_calibration_v32.py",
+      "sha256": "df8d1d2a8ecfe1bc5dd8949140af8a8719f49a561ae3b2c9f9f587e7f24e962d",
+      "source_mtime_utc": "2026-11-23T11:19:26.747004+00:00",
+      "destination": "src/boss_stellar_pipelines/rv/check_saved_calibration_v32.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/scripts/classifier_v32_calibration.py",
+      "sha256": "36acaaeeab28e76e191a295327d57fcd26d1eeab68e9fe769a17c197478742a9",
+      "source_mtime_utc": "2026-11-23T10:42:17.831605+00:00",
+      "destination": "src/boss_stellar_pipelines/rv/classifier_v32_calibration.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/scripts/classifier_v32_field.py",
+      "sha256": "5c50e8aff53b12a650a33d9e522d2c2d56d3814aac76f2b2db88744f04362bdc",
+      "source_mtime_utc": "2026-11-21T23:11:21.755526+00:00",
+      "destination": "src/boss_stellar_pipelines/rv/classifier_v32_field.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/scripts/classifier_v32_field_shifts.py",
+      "sha256": "6c17dd1a5acb73c8abfef5fbbf279087b58bd4d8cd303bfcde28a552b9b08bca",
+      "source_mtime_utc": "2026-11-23T11:14:48.308481+00:00",
+      "destination": "src/boss_stellar_pipelines/rv/classifier_v32_field_shifts.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/scripts/classifier_v32_spectrum_quality.py",
+      "sha256": "468bedef495a03c25a77e48418b3d08f642855ce6e624fd1018dc649f0ba453c",
+      "source_mtime_utc": "2026-11-19T12:06:31.016849+00:00",
+      "destination": "src/boss_stellar_pipelines/rv/classifier_v32_spectrum_quality.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/scripts/epoch_rv_routing.py",
+      "sha256": "53422cb93cb69354dae3ffbe4ff16dedc7df6040ae68edc18f3612aba07b0cbd",
+      "source_mtime_utc": "2026-11-16T15:45:07.248878+00:00",
+      "destination": "src/boss_stellar_pipelines/rv/epoch_rv_routing.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/scripts/epoch_outlier_classifier_v3_core.py",
+      "sha256": "9898687ef62c3db732643c50c9cda994a1dd2ab89a28a91ab11015acb688debc",
+      "source_mtime_utc": "2026-11-16T13:18:29.447952+00:00",
+      "destination": "src/boss_stellar_pipelines/rv/epoch_outlier_classifier_v3_core.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/scripts/stellar_profile_support_v3.py",
+      "sha256": "a9befbab73c481889c2e93ac44833c30f2145b3f17bf580bc38a1c46540334b6",
+      "source_mtime_utc": "2026-07-14T12:17:38.378767+00:00",
+      "destination": "src/boss_stellar_pipelines/rv/stellar_profile_support_v3.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/python_scripts/na_v32.py",
+      "sha256": "3e8e5f1a2a87ed70c02281cb7e293950bb088437c6d7f259c5272cee755b1e5e",
+      "source_mtime_utc": "2026-11-10T18:31:26.819453+00:00",
+      "destination": "src/boss_stellar_pipelines/rv/na_v32.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/tests/test_classifier_v32_calibration.py",
+      "sha256": "ae537fad5a323960afee081af81e59a62ea8856a8d3b7222209a128171b7694e",
+      "source_mtime_utc": "2026-11-19T21:59:54.090577+00:00",
+      "destination": "tests/test_classifier_v32_calibration.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/tests/test_classifier_v32_integration.py",
+      "sha256": "421d9b768873091e005df65753df0472142dc0594b08b67ccd47ae17ae5676e7",
+      "source_mtime_utc": "2026-11-25T16:48:55.432463+00:00",
+      "destination": "tests/test_classifier_v32_integration.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/tests/test_classifier_v32_reference_sky_check.py",
+      "sha256": "899d73d19503ab0307829c1a21e9b27d53e25676d7e13a95456375078e2dcc42",
+      "source_mtime_utc": "2026-11-23T10:42:17.912168+00:00",
+      "destination": "tests/test_classifier_v32_reference_sky_check.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/tests/test_classifier_v32_sky_range_breadth.py",
+      "sha256": "cd4a47a7ac50ee5071d9bb067598c59d39b2d72d20d4daac0ce8249aa1c48082",
+      "source_mtime_utc": "2026-11-21T15:45:46.758053+00:00",
+      "destination": "tests/test_classifier_v32_sky_range_breadth.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/tests/test_classifier_v32_testable_reference.py",
+      "sha256": "94ec5f1cfdec1aae02d7e7a8d13c96f79fa3afcba2dafeaed912becef55c4e00",
+      "source_mtime_utc": "2026-11-23T11:19:26.758591+00:00",
+      "destination": "tests/test_classifier_v32_testable_reference.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/tests/test_epoch_rv_routing.py",
+      "sha256": "0922ae314774b6462e1481e6ff36518138fd8893ee5137f3798d1ec1cbffc281",
+      "source_mtime_utc": "2026-11-10T15:34:04.614676+00:00",
+      "destination": "tests/test_epoch_rv_routing.py"
+    },
+    {
+      "tool": "membership",
+      "source": "ravel_full_sample_20260506/qc_analysis/scripts/build_population_classifier.py",
+      "sha256": "87b4c67cfb2cb884e731151f259f8155a8ebf07c3447e4ce5207b222bafe6df1",
+      "source_mtime_utc": "2026-11-27T10:27:08.004625+00:00",
+      "destination": "src/boss_stellar_pipelines/membership/rules.py"
+    },
+    {
+      "tool": "membership",
+      "source": "ravel_full_sample_20260506/qc_analysis/scripts/build_parent_sdss_gaia_enriched.py",
+      "sha256": "212c3c6880f8220b57875d7537e8899d4b5c3b929dfeae830537ff28ef45b320",
+      "source_mtime_utc": "2026-11-27T10:27:08.099573+00:00",
+      "destination": "src/boss_stellar_pipelines/membership/velocities.py"
+    },
+    {
+      "tool": "membership",
+      "source": "ravel_full_sample_20260506/qc_analysis/scripts/export_parent_population_classifier_slim.py",
+      "sha256": "01595499119cf0c5c09996b9d28476d96d005b5f83bb850c4da34a1d9f7fa112",
+      "source_mtime_utc": "2026-05-20T10:20:36.887176+00:00",
+      "destination": "src/boss_stellar_pipelines/membership/columns.py"
+    },
+    {
+      "tool": "membership",
+      "source": "ravel_full_sample_20260506/qc_analysis/runs/parent_population_classifier_20260519/tables/population_classifier_summary.json",
+      "sha256": "b1bc1855d3755fdd80fe74cea4c211510b5d490d4343f2093ac142b071a3aeeb",
+      "source_mtime_utc": "2026-05-20T09:56:03.077040+00:00",
+      "destination": "src/boss_stellar_pipelines/membership/calibration.json"
+    },
+    {
+      "tool": "membership",
+      "source": "ravel_full_sample_20260506/qc_analysis/scripts/build_parent_population_classifier.py",
+      "sha256": "977fe269c0785829a2cf5d43295d50627c71c85eb57763a8b6d11017007b86ed",
+      "source_mtime_utc": "2026-05-20T09:55:25.555366+00:00",
+      "role": "reference for the portable membership entry point"
+    },
+    {
+      "tool": "membership",
+      "source": "ravel_full_sample_20260506/qc_analysis/scripts/extend_parent_population_classifier.py",
+      "sha256": "ee327d484cd0f94cde6d1fb34d6303c3074bf806f4f266d7ad46e6bafd02a412",
+      "source_mtime_utc": "2026-11-27T10:28:13.729614+00:00",
+      "role": "reference for the portable membership entry point"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/scripts/fast_sky_rv.py",
+      "sha256": "89c12999a53d4111817426276bbdfc980a24c40f6bb9b3a857e13fd9cec84fa5",
+      "source_mtime_utc": "2026-07-31T09:50:30.086463+00:00",
+      "copied_at_utc": "2026-11-27T11:46:47.594867+00:00",
+      "destination": "src/boss_stellar_pipelines/rv/fast_sky_rv.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/scripts/sky_line_diagnostics.py",
+      "sha256": "9da4c5df84de3958a5f64155d66e87eb735b75e149bc3ca73e1d6e253f763534",
+      "source_mtime_utc": "2026-07-29T07:34:22.087002+00:00",
+      "copied_at_utc": "2026-11-27T11:46:47.601518+00:00",
+      "destination": "src/boss_stellar_pipelines/rv/sky_line_diagnostics.py"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/schemas/sky_rv_line_list_v1.json",
+      "sha256": "107c3e2dd0637f9c2b85a99207d10b8e74f4e06374a5bdb4474993f928392159",
+      "source_mtime_utc": "2026-07-31T09:51:48.574649+00:00",
+      "copied_at_utc": "2026-11-27T11:46:47.608951+00:00",
+      "destination": "src/boss_stellar_pipelines/rv/sky_rv_line_list_v1.json"
+    },
+    {
+      "tool": "rv",
+      "source": "ravel_full_sample_20260506/qc_analysis/schemas/epoch_outlier_classifier_v3_1_schema.json",
+      "destination": "src/boss_stellar_pipelines/rv/epoch_outlier_classifier_v3_1_schema.json",
+      "sha256": "e77645baa333784c541fda47e43f3525f056ca7a6beccb448fbe4197d1c5d5fc",
+      "source_mtime_utc": "2026-07-21T10:09:33.685606+00:00",
+      "copied_at_utc": "2026-11-27T11:55:17.033314+00:00"
+    }
+  ],
+  "membership_reference_catalogues": {
+    "bloem_smc": {
+      "vizier": "J/A+A/690/A289/tablea2",
+      "cache_filename": "vizier_bloem_tablea2.parquet",
+      "rows": 929,
+      "archived_parquet_sha256": "dfb9ba15a16f269ca6d9047fd608222f71270fcfae07bbe57f4581ae2683cab0"
+    },
+    "vfts_lmc": {
+      "vizier": "J/A+A/530/A108",
+      "cache_filename": "vizier_vfts_catalogue.parquet",
+      "rows": 930,
+      "archived_parquet_sha256": "f4455342cec245e7784a470ea420217a9340135497e510bf6e98859e5f8e403e"
+    },
+    "bonanos_lmc": {
+      "vizier": "J/AJ/138/1003/table1",
+      "cache_filename": "vizier_bonanos_lmc_table1.parquet",
+      "rows": 1750,
+      "archived_parquet_sha256": "1c880b10174c32bc9771e37fe2ab2055c9677362b603737cf4f891901e378458"
+    },
+    "bonanos_smc": {
+      "vizier": "J/AJ/140/416/table1",
+      "cache_filename": "vizier_bonanos_smc_table1.parquet",
+      "rows": 5324,
+      "archived_parquet_sha256": "b1c8520b898bff2e726968b854fc1cf1f6e6a443423ffcd2ff0fd93c95e9be37"
+    },
+    "ullyses_smc_params": {
+      "vizier": "J/A+A/695/A198/tablea1",
+      "cache_filename": "vizier_ullyses_smc_tablea1.parquet",
+      "rows": 79,
+      "archived_parquet_sha256": "73908097e94e2d0803cc86fbb6538baebeddefe5c53640464fdcaa1c1fc37b08"
+    },
+    "ullyses_lmc_params": {
+      "vizier": "J/A+A/695/A198/tablea2",
+      "cache_filename": "vizier_ullyses_lmc_tablea2.parquet",
+      "rows": 102,
+      "archived_parquet_sha256": "f9fed123374439954da0422fd5d2f61775f0ffd71d3b48d2499554bb0f546ea6"
+    },
+    "ullyses_smc_notes": {
+      "vizier": "J/A+A/695/A198/tablea3",
+      "cache_filename": "vizier_ullyses_smc_tablea3.parquet",
+      "rows": 27,
+      "archived_parquet_sha256": "8a9a5562ede0fc3b25a41da17370440ddad91d79b1c6b11b20dd383a4b92b397"
+    },
+    "ullyses_lmc_notes": {
+      "vizier": "J/A+A/695/A198/tablea4",
+      "cache_filename": "vizier_ullyses_lmc_tablea4.parquet",
+      "rows": 30,
+      "archived_parquet_sha256": "3545b721e2efa64e225f0039882754a57d7a8db05d42950a730e2a8e787102cd"
+    },
+    "flames_lmc_n11": {
+      "vizier": "J/A+A/466/277/stars",
+      "cache_filename": "vizier_flames_lmc_n11_stars.parquet",
+      "rows": 49,
+      "archived_parquet_sha256": "3a39801e6204167bbdef5a3ef5ea1231265880c6e9407cda506f17ffdcbaef1c"
+    },
+    "ogle_smc_massive_var_1": {
+      "vizier": "J/A+A/562/A125/table1",
+      "cache_filename": "vizier_ogle_smc_massive_table1.parquet",
+      "rows": 101,
+      "archived_parquet_sha256": "6325ba81c55a954c52ce339870c97afc51a64b5344f0a1b1d8b25b89967c0db2"
+    },
+    "ogle_smc_massive_ellipsoidal": {
+      "vizier": "J/A+A/562/A125/table2",
+      "cache_filename": "vizier_ogle_smc_massive_table2.parquet",
+      "rows": 104,
+      "archived_parquet_sha256": "a96f9cdc871911eb8c3c1ae58275a2917a43ee5710a9f7f1580dfede21e3b5e0"
+    },
+    "ogle_smc_massive_eclipsing": {
+      "vizier": "J/A+A/562/A125/table3",
+      "cache_filename": "vizier_ogle_smc_massive_table3.parquet",
+      "rows": 50,
+      "archived_parquet_sha256": "8a45bdf1944f3f5efa55edeb59067d4b71ec01fd95bae909bbfc6eed545428ee"
+    },
+    "massey_ob_associations": {
+      "vizier": "J/AJ/119/2214/table2",
+      "cache_filename": "vizier_massey_ob_associations_table2.parquet",
+      "rows": 548,
+      "archived_parquet_sha256": "c344df75df2b026eee716ff0683471327ffdd209f61cfa82eaace37b720c3011"
+    },
+    "parker_lmc_ob": {
+      "vizier": "J/AJ/121/891/table1",
+      "cache_filename": "vizier_parker_lmc_ob_table1.parquet",
+      "rows": 280,
+      "archived_parquet_sha256": "10529ae6ae8a4f9958b1f36ea79caa1703fb6c119bb2ba91578e7b40dbd9f4b9"
+    }
+  }
+}

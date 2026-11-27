@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boss-stellar-pipelines"
+version = "0.1.0.dev0"
+description = "BOSS spectrum normalisation, Magellanic Cloud membership and visit radial-velocity quality checks"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pandas>=2.0,<3", "pyarrow>=12,<22", "astropy>=5.3", "h5py>=3.8", "matplotlib>=3.7", "tqdm>=4.64"]
+
+[project.optional-dependencies]
+catalogues = ["astroquery>=0.4.7"]
+
+[project.scripts]
+boss-normalise = "boss_stellar_pipelines.normalisation.normalise_boss_spectra:main"
+boss-hdelta-plan = "boss_stellar_pipelines.normalisation.boss_hdelta_star:main"
+boss-hdelta-apply = "boss_stellar_pipelines.normalisation.apply_hdelta_bridge:main"
+boss-membership = "boss_stellar_pipelines.membership.cli:main"
+boss-rv-sky = "boss_stellar_pipelines.rv.sky:main"
+boss-rv-check = "boss_stellar_pipelines.rv.build_epoch_outlier_classifier_v32:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"boss_stellar_pipelines.membership" = ["calibration.json"]
+"boss_stellar_pipelines.rv" = ["sky_rv_line_list_v1.json", "epoch_outlier_classifier_v3_1_schema.json"]

@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RAVEL epoch measurement-validity classifier v3.1 table schema",
+  "classifier_version": "epoch_outlier_classifier_v3",
+  "description": "Machine-readable contract for the versioned v3.1 epoch table. Same-star temporal RV evidence is excluded from measurement-validity decisions. Strong blue/red disagreements are usable under the one-arm guard only when exactly one arm has a recorded technical pathology, the retained arm and full fit are technically clean, and their RVs meet both raw and normalised agreement limits.",
+  "primary_key": [
+    "SDSS_ID",
+    "epoch"
+  ],
+  "required_input_columns": [
+    "SDSS_ID",
+    "epoch",
+    "full_minato_rv",
+    "full_minato_rv_err"
+  ],
+  "measurement_validity_labels": [
+    "valid",
+    "usable_with_warning",
+    "indeterminate_measurement",
+    "secure_spurious_epoch",
+    "secure_spurious_field_mjd",
+    "no_valid_full_measurement"
+  ],
+  "measurement_validity_tiers": [
+    "tier_4_valid",
+    "tier_3_usable_warning",
+    "tier_2_indeterminate",
+    "tier_1_secure_spurious",
+    "tier_0_no_measurement"
+  ],
+  "required_output_columns": {
+    "SDSS_ID": "string_or_integer",
+    "epoch": "string",
+    "classifier_version": "string",
+    "schema_version": "string",
+    "classifier_thresholds_json": "string",
+    "measurement_validity_label": "string",
+    "measurement_qc_label_v3": "string",
+    "measurement_evidence_tier": "string",
+    "measurement_validity_tier": "string_compatibility_alias",
+    "measurement_validity_primary_reason": "string",
+    "measurement_validity_reasons": "semicolon_delimited_string",
+    "measurement_hard_failure_reasons": "semicolon_delimited_string",
+    "measurement_warning_reasons": "semicolon_delimited_string",
+    "measurement_indeterminate_reasons": "semicolon_delimited_string",
+    "evidence_field_mjd_common_mode": "boolean",
+    "evidence_no_valid_full_measurement": "boolean",
+    "evidence_direct_severe_full_pathology": "boolean",
+    "evidence_full_compromising_internal": "boolean",
+    "evidence_unresolved_strong_internal": "boolean",
+    "evidence_blue_fit_technically_clean_for_one_arm_guard": "boolean",
+    "evidence_red_fit_technically_clean_for_one_arm_guard": "boolean",
+    "evidence_full_fit_technically_clean_for_one_arm_guard": "boolean",
+    "evidence_full_agrees_with_blue_strict_one_arm_guard": "boolean",
+    "evidence_full_agrees_with_red_strict_one_arm_guard": "boolean",
+    "evidence_strict_one_arm_guard_candidate": "boolean",
+    "evidence_strict_one_arm_guard_resolved": "boolean",
+    "one_arm_guard_failure_reasons": "semicolon_delimited_string",
+    "evidence_measurement_incomplete": "boolean",
+    "evidence_measurement_warning": "boolean",
+    "temporal_evidence_used_for_measurement_validity": "boolean",
+    "na_evidence_used_as_measurement_veto": "boolean",
+    "measurement_use_state": "string",
+    "measurement_usable": "boolean",
+    "hard_exclusion": "boolean",
+    "hard_exclusion_scope": "string",
+    "p_measurement_valid": "nullable_float",
+    "p_measurement_valid_status": "string",
+    "use_for_rv_variability": "boolean",
+    "discard_epoch": "boolean",
+    "discard_field_mjd": "boolean",
+    "needs_manual_review": "boolean",
+    "measurement_qc_label_v2_compat": "string"
+  },
+  "optional_candidate_output_columns": {
+    "direct_evidence_input_contract_version": "string",
+    "direct_evidence_input_contract_status": "string",
+    "direct_evidence_input_contract_complete": "boolean",
+    "direct_evidence_input_hooks_missing": "semicolon_delimited_string",
+    "full_posterior_pathology": "nullable_boolean",
+    "full_posterior_pathology_assessed": "boolean",
+    "full_coverage_failure": "nullable_boolean",
+    "full_coverage_failure_assessed": "boolean",
+    "severe_coverage_failure": "nullable_boolean",
+    "severe_coverage_failure_assessed": "boolean",
+    "spectral_window_failure": "nullable_boolean",
+    "spectral_window_failure_assessed": "boolean",
+    "invalid_spectral_coverage": "nullable_boolean",
+    "invalid_spectral_coverage_assessed": "boolean",
+    "validated_spectral_pathology": "nullable_boolean",
+    "validated_spectral_pathology_assessed": "boolean",
+    "full_measurement_pathology": "nullable_boolean",
+    "full_measurement_pathology_assessed": "boolean",
+    "full_fit_boundary_pathology": "nullable_boolean",
+    "full_fit_boundary_pathology_assessed": "boolean",
+    "full_compromising_internal_evidence": "nullable_boolean",
+    "full_compromising_internal_evidence_assessed": "boolean",
+    "full_agrees_with_clean_arm": "nullable_boolean",
+    "full_agrees_with_clean_arm_assessed": "boolean",
+    "no_valid_full_measurement_evidence": "nullable_boolean",
+    "no_valid_full_measurement_evidence_assessed": "boolean",
+    "evidence_explicit_no_valid_full_measurement": "boolean",
+    "direct_strong_internal": "nullable_boolean",
+    "direct_large_raw_ge_100": "nullable_boolean",
+    "direct_exactly_one_arm_pathology": "nullable_boolean",
+    "direct_both_arm_pathology": "nullable_boolean",
+    "candidate_no_measurement_proxy": "nullable_boolean",
+    "candidate_no_measurement_proxy_assessed": "boolean",
+    "candidate_compound_full_boundary_hard": "nullable_boolean",
+    "candidate_compound_full_boundary_hard_assessed": "boolean",
+    "candidate_family_severe_disagreement_review": "nullable_boolean",
+    "candidate_family_severe_disagreement_review_assessed": "boolean",
+    "candidate_one_arm_guard_override_review": "nullable_boolean",
+    "candidate_one_arm_guard_override_review_assessed": "boolean",
+    "candidate_broad_raw_disagreement_rejected": "nullable_boolean",
+    "candidate_broad_raw_disagreement_rejected_assessed": "boolean",
+    "direct_rule_candidate_status": "string",
+    "candidate_rules_use_temporal_evidence": "boolean",
+    "candidate_rules_use_na_evidence": "boolean"
+  },
+  "reason_code_policy": {
+    "delimiter": ";",
+    "ordering": "deterministic_precedence_order",
+    "empty_value": "",
+    "probabilities": "No probability is emitted until it has been calibrated on a grouped labelled validation set."
+  },
+  "compatibility": {
+    "measurement_qc_label_v2_compat": {
+      "valid": "secure_clean",
+      "usable_with_warning": "secure_clean",
+      "indeterminate_measurement": "ambiguous",
+      "secure_spurious_epoch": "secure_spurious_epoch",
+      "secure_spurious_field_mjd": "secure_spurious_field_mjd",
+      "no_valid_full_measurement": "insufficient_context"
+    },
+    "legacy_aliases": {
+      "measurement_qc_label": "measurement_qc_label_v2_compat",
+      "use_for_rv_variability": "authoritative_v3_usability_mask",
+      "discard_epoch": "hard_exclusion_or_no_valid_measurement",
+      "discard_field_mjd": "secure_spurious_field_mjd_only"
+    }
+  },
+  "evidence_policy": {
+    "hard_field_mjd": [
+      "field_mjd_spurious_key propagated to every row sharing field_id and mjd_id"
+    ],
+    "hard_local_measurement": [
+      "severe_full_rv_uncertainty_pathology",
+      "severe_full_posterior_pathology",
+      "secure_full_fit_boundary_pathology",
+      "severe_full_spectral_coverage_failure",
+      "independently_validated_full_spectral_pathology",
+      "full_compromising_internal_family_disagreement"
+    ],
+    "warning_only": [
+      "full_fit_near_rv_boundary_without_secure_boundary_pathology",
+      "one_or_more_arm_fits_at_rv_boundary",
+      "one_arm_only_pathology",
+      "partial_spectral_coverage",
+      "nonstandard_full_posterior",
+      "weak_snr",
+      "strong_internal_disagreement_resolved_by_strict_one_arm_guard",
+      "weak_internal_family_disagreement_without_full_compromise",
+      "field_context_unavailable"
+    ],
+    "review_indeterminate": [
+      "measurement_evidence_incomplete",
+      "unresolved_strong_internal_family_disagreement",
+      "strict_one_arm_guard_candidate_with_unclean_full_fit",
+      "strict_one_arm_guard_candidate_with_unclean_counterpart",
+      "strict_one_arm_guard_candidate_failing_raw_or_normalised_agreement"
+    ],
+    "diagnostic_only_not_a_measurement_veto": [
+      "all same-star temporal RV evidence",
+      "all Na evidence unless supplied as independently validated full spectral pathology",
+      "candidate_no_measurement_proxy",
+      "candidate_compound_full_boundary_hard",
+      "candidate_family_severe_disagreement_review",
+      "candidate_one_arm_guard_override_review",
+      "candidate_broad_raw_disagreement_rejected"
+    ]
+  },
+  "invariants": [
+    "A coherent RV shift does not change measurement_validity_label when local fit-quality evidence is unchanged.",
+    "Temporal displacement alone cannot produce a warning, indeterminate, or spurious measurement label.",
+    "valid and usable_with_warning always have use_for_rv_variability=true, irrespective of star epoch count.",
+    "A supported field/MJD key has secure_spurious_field_mjd for every row in that key and takes precedence over no_valid_full_measurement.",
+    "Cloud or population-protected Na evidence alone cannot veto an otherwise usable measurement.",
+    "A strong blue/red disagreement is usable under the one-arm guard only when exactly one arm has direct technical pathology, the retained arm and full fit are technically clean, and both raw and normalised full-versus-arm agreement limits pass.",
+    "Missing field context, a boundary fit alone, and one-arm-only pathology without a strong internal disagreement are warning-only states.",
+    "An absent direct-evidence hook remains unassessed and is not silently materialised as an assessed false value.",
+    "P0 and C2 candidate fields are diagnostic-only and cannot change a measurement-validity label without separately validated direct evidence.",
+    "Versioned v3.1 outputs do not overwrite v3.0 or v2 outputs."
+  ],
+  "variability_outputs": {
+    "pair_table": {
+      "abs_delta_rv": "absolute pairwise RV displacement",
+      "pair_sigma_quadrature": "sqrt(rv_err_i^2 + rv_err_j^2)",
+      "pairwise_rv_significance": "abs_delta_rv / pair_sigma_quadrature"
+    },
+    "star_table": {
+      "drv_max": "largest absolute pairwise RV displacement",
+      "drv_max_pair_significance": "significance of the pair that gives drv_max",
+      "max_pairwise_rv_significance": "largest significance over all pairs",
+      "candidate_variable": "true only when max_pairwise_rv_significance > 3"
+    }
+  },
+  "variability_candidate_rule": {
+    "metric": "max_pairwise_rv_significance",
+    "threshold": 3.0,
+    "comparator": ">",
+    "strict": true
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "line_list_version": "sky_rv_line_list_v1",
+  "wavelength_medium": "air",
+  "stored_spectrum_medium": "vacuum",
+  "description": "Fixed individual night-sky features for the full-scale diagnostic-only SKY RV census. Atlas blends are represented by their flux-weighted air-wavelength centroid at BOSS resolution.",
+  "provenance": {
+    "atomic_references": "The [O I] air wavelengths are the values validated in sky_line_diagnostics.py.",
+    "atlas": "Hanuschik 2003, A&A 407, 1157; VizieR J/A+A/407/1157",
+    "atlas_readme": "https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/J/A+A/407/1157",
+    "local_atlas_tables": [
+      "uves_sky_atlas_table7.dat",
+      "uves_sky_atlas_table8.dat",
+      "uves_sky_atlas_table9.dat"
+    ],
+    "atlas_feature_rule": "Start from a strong atlas peak; combine catalogue components within 2.5 Angstrom whose peak flux is at least 5 per cent of the anchor peak; use the catalogue-flux-weighted air centroid. Selected features are separated by at least 15 Angstrom and span the BOSS red channel."
+  },
+  "features": [
+    {
+      "line_id": "oi5577",
+      "family": "OI",
+      "arm": "blue",
+      "air_reference_angstrom": 5577.3387,
+      "reference_kind": "atomic_line",
+      "atlas_component_count": 1
+    },
+    {
+      "line_id": "na5890_5896_structure",
+      "family": "Na_region",
+      "arm": "blue",
+      "air_reference_angstrom": 5891.845074618153,
+      "reference_kind": "atlas_multicomponent_structure",
+      "atlas_anchor_air_angstrom": 5889.959,
+      "atlas_component_count": 4,
+      "atlas_component_range_air_angstrom": [5888.1924, 5895.9321],
+      "profile_component_air_angstroms": [5888.1924, 5889.959, 5894.4717, 5895.9321],
+      "profile_component_weights": [2.2385, 11.2867, 0.6972, 6.7611]
+    },
+    {
+      "line_id": "oi6300",
+      "family": "OI",
+      "arm": "red",
+      "air_reference_angstrom": 6300.304,
+      "reference_kind": "atomic_line",
+      "atlas_component_count": 1
+    },
+    {
+      "line_id": "oi6364",
+      "family": "OI",
+      "arm": "red",
+      "air_reference_angstrom": 6363.776,
+      "reference_kind": "atomic_line",
+      "atlas_component_count": 1
+    },
+    {
+      "line_id": "oh7276_blend",
+      "family": "OH",
+      "arm": "red",
+      "air_reference_angstrom": 7276.3004,
+      "reference_kind": "atlas_blend_centroid",
+      "atlas_anchor_air_angstrom": 7276.4243,
+      "atlas_component_count": 2,
+      "atlas_component_range_air_angstrom": [7275.1177, 7276.4243]
+    },
+    {
+      "line_id": "oh7751_blend",
+      "family": "OH",
+      "arm": "red",
+      "air_reference_angstrom": 7750.5501,
+      "reference_kind": "atlas_blend_centroid",
+      "atlas_anchor_air_angstrom": 7750.6562,
+      "atlas_component_count": 2,
+      "atlas_component_range_air_angstrom": [7749.4395, 7750.6562]
+    },
+    {
+      "line_id": "oh7914_blend",
+      "family": "OH",
+      "arm": "red",
+      "air_reference_angstrom": 7913.6238,
+      "reference_kind": "atlas_blend_centroid",
+      "atlas_anchor_air_angstrom": 7913.7178,
+      "atlas_component_count": 2,
+      "atlas_component_range_air_angstrom": [7912.2642, 7913.7178]
+    },
+    {
+      "line_id": "oh8345_blend",
+      "family": "OH",
+      "arm": "red",
+      "air_reference_angstrom": 8344.5028,
+      "reference_kind": "atlas_blend_centroid",
+      "atlas_anchor_air_angstrom": 8344.6133,
+      "atlas_component_count": 2,
+      "atlas_component_range_air_angstrom": [8343.0361, 8344.6133]
+    },
+    {
+      "line_id": "oh8399_blend",
+      "family": "OH",
+      "arm": "red",
+      "air_reference_angstrom": 8399.1758,
+      "reference_kind": "atlas_blend_centroid",
+      "atlas_anchor_air_angstrom": 8399.1758,
+      "atlas_component_count": 2,
+      "atlas_component_range_air_angstrom": [8399.1758, 8399.1758]
+    },
+    {
+      "line_id": "oh8430_blend",
+      "family": "OH",
+      "arm": "red",
+      "air_reference_angstrom": 8430.1471,
+      "reference_kind": "atlas_blend_centroid",
+      "atlas_anchor_air_angstrom": 8430.1768,
+      "atlas_component_count": 2,
+      "atlas_component_range_air_angstrom": [8430.1172, 8430.1768]
+    },
+    {
+      "line_id": "oh8827_blend",
+      "family": "OH",
+      "arm": "red",
+      "air_reference_angstrom": 8826.9962,
+      "reference_kind": "atlas_blend_centroid",
+      "atlas_anchor_air_angstrom": 8827.1123,
+      "atlas_component_count": 2,
+      "atlas_component_range_air_angstrom": [8825.4648, 8827.1123]
+    },
+    {
+      "line_id": "oh8886",
+      "family": "OH",
+      "arm": "red",
+      "air_reference_angstrom": 8885.8564,
+      "reference_kind": "atlas_line",
+      "atlas_anchor_air_angstrom": 8885.8564,
+      "atlas_component_count": 1
+    },
+    {
+      "line_id": "oh9376_blend",
+      "family": "OH",
+      "arm": "red",
+      "air_reference_angstrom": 9375.8641,
+      "reference_kind": "atlas_blend_centroid",
+      "atlas_anchor_air_angstrom": 9375.9766,
+      "atlas_component_count": 2,
+      "atlas_component_range_air_angstrom": [9374.3379, 9375.9766]
+    },
+    {
+      "line_id": "oh9440",
+      "family": "OH",
+      "arm": "red",
+      "air_reference_angstrom": 9439.6699,
+      "reference_kind": "atlas_line",
+      "atlas_anchor_air_angstrom": 9439.6699,
+      "atlas_component_count": 1
+    }
+  ]
+}
