@@ -1,7 +1,7 @@
 """Run the v3.1 stellar quality checks and v3.2 wavelength checks together.
 
-Inputs are the RAVEL production measurements and manifest, population
-metadata, SDSS visit metadata, saved spectra and sky measurements.
+Inputs are per-visit blue, red and joint stellar RVs, available sodium RVs,
+a visit manifest, population labels, saved spectra and sky measurements.
 The command assesses requested visits and propagates new field-arm flags to
 all saved fits on affected nights. It writes a new validation output.
 """
@@ -192,7 +192,7 @@ def classify_visit(row, wavelength, assessment=None, emission=None, *, native_qu
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--fits', required=True, type=Path, help='RAVEL/MINATO visit-family fit parquet')
+    parser.add_argument('--fits', required=True, type=Path, help='Parquet of per-visit RV measurements and uncertainties by line set (blue, red, full, na)')
     parser.add_argument('--manifest', required=True, type=Path, help='Star manifest with aligned visit lists')
     parser.add_argument('--population', required=True, type=Path, help='Population labels by SDSS_ID (parquet)')
     parser.add_argument('--assessments', type=Path, help='Independently reviewed spectrum, fit or recovery assessments for validation')

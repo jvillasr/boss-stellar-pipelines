@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "boss-stellar-pipelines"
 version = "0.1.0.dev0"
-description = "BOSS spectrum normalisation, Magellanic Cloud membership and visit radial-velocity quality checks"
+description = "SDSS-V BOSS stellar spectrum normalisation, population membership and detection of spurious radial velocities"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "scipy>=1.10", "pandas>=2.0,<3", "pyarrow>=12,<22", "astropy>=5.3", "h5py>=3.8", "matplotlib>=3.7", "tqdm>=4.64"]

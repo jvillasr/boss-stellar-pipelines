@@ -6,7 +6,7 @@ The package was built as a wheel and installed in isolated Python 3.11.13 enviro
 
 ### Normalisation
 
-The regression comparison used the same reduced BOSS visit, field layout, available repeat spectra and Python environment for both implementations. Run the upstream `code/normalise_boss_spectra.py` at the pinned develop commit and `boss-normalise` with the same `--input-dir`, separate output directories and `--workers 1`. Compare the HDF5 visit group with `numpy.array_equal(..., equal_nan=True)`. The wavelength grid, normalised flux, inverse variance and fitted continuum matched for all 4,648 native pixels. The synthetic two-visit example also exercises the star-level Hδ plan and its application. The copy converts incoming FITS arrays to native byte order, which also allows double-precision FITS inputs to reach the SciPy routines.
+The regression comparison used the same reduced BOSS visit, field layout, available repeat spectra and Python environment for both implementations. Run the upstream `code/normalise_boss_spectra.py` at the pinned develop commit and `boss-normalise` with the same `--input-dir`, separate output directories and `--workers 1`. Compare the HDF5 visit group with `numpy.array_equal(..., equal_nan=True)`. The wavelength grid, normalised flux, inverse variance and fitted continuum matched for all 4,648 native pixels. The synthetic two-visit test also exercises the star-level Hδ plan and its application. The copy converts incoming FITS arrays to native byte order, which also allows double-precision FITS inputs to reach the SciPy routines.
 
 ### Membership
 
@@ -20,8 +20,8 @@ The visit-level fallback was tested independently at both strict cut boundaries,
 
 The observational regression used the single reviewed visit in `classifier_v32_fitted_line_snr_20261119_v1`. Use its requested visit, original family fits, population table, visit manifest, SDSS field metadata, normalised store and both sky archives. The run used `--sigma 3 --peer-coverage 0.9` with the default recovery switches. Compare `visit_rv_use.parquet` after matching on the visit key. All 35 columns agreed, including the per-arm fitted-line S/N, rejected families, selected RV and use decision. The reference parquet SHA-256 was `54942c80623e89f86665ac2dc1ad11ba49ce6c0a7b306d3f0cc414ad6211cbf2`. This comparison covered one reviewed real visit. The test suite exercises additional routing and field-calibration cases.
 
-The portable two-visit example checks the fit, sky and spectrum joins. It recovers the supplied full RV on one visit and returns `indeterminate` when the other visit lacks a full fit. A separate run using a fit table containing only the partial visit also returned `indeterminate`.
+The automated two-visit test checks the fit, sky and spectrum joins. It recovers the supplied full RV on one visit and returns `indeterminate` when the other visit lacks a full fit. A separate run using a fit table containing only the partial visit also returned `indeterminate`.
 
 ### Reproduce the public tests
 
-Activate an environment with the installed package, then run the commands in the [README](README.md). The example constructs all inputs locally. For a release check, build a wheel, install that wheel in a fresh environment and run the same tests from the checkout. Maintainers can check all recorded source hashes with the command in [AGENTS.md](AGENTS.md).
+Follow the [installation instructions](README.md#installation), then run `python -m unittest discover -s tests` from the checkout. The tests construct their inputs locally. For a release check, build a wheel, install that wheel in a fresh environment and run the same tests from the checkout. Maintainers can check all recorded source hashes with the command in [AGENTS.md](AGENTS.md).
