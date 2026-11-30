@@ -1,50 +1,46 @@
-# Galactic, LMC and SMC membership
+# Galactic and Magellanic Cloud membership
 
-The unit of classification is a **star**. Supply one row per distinct `SDSS_ID`, even if the star has several BOSS observations. The output covers exactly those stars. Prepare the stellar metadata before calling the classifier. The membership command does not run a spectral fit.
+Use `boss-membership` to classify each star in a BOSS sample as Galactic, a member of the Large Magellanic Cloud (LMC) or a member of the Small Magellanic Cloud (SMC). The classifier combines sky position, Gaia astrometry, stellar radial velocity (RV) and positional matches to published Cloud catalogues. It runs independently of the spurious-RV checks. Missing RVs leave the astrometric and catalogue evidence available for classification.
+
+## Prepare one row per star
+
+Supply a CSV or Parquet table with a unique `SDSS_ID` and finite ICRS coordinates `ra` and `dec` in degrees. Use Gaia coordinates if available, or the BOSS catalogue position. Store identifiers as integers or text to preserve their full precision. Add the following measurements where available.
+
+- **Parallax.** Supply `parallax` and `parallax_error` in mas. A finite `parallax_corrected` takes precedence over `parallax`.
+- **Proper motion.** Supply `pmra`, `pmdec` and their uncertainties `pmra_error`, `pmdec_error` in mas/yr. Gaia `pmra` includes the cosine of declination. Supply `pmra_pmdec_corr` if known. When both errors are present and their correlation is missing, the classifier assumes zero correlation. It can use `pmra_median` and `pmdec_median` from BOSS when Gaia proper motion is missing.
+- **Gaia metadata.** The classifier accepts `source_id`, the magnitudes `phot_g_mean_mag`, `phot_bp_mean_mag`, `phot_rp_mean_mag`, and the astrometric fields `astrometric_params_solved`, `visibility_periods_used`, `ruwe` and `duplicated_source`. It also accepts the corresponding `GAIA_ID`, `GAIA_G_MAG`, `GAIA_BP_MAG`, `GAIA_RP_MAG` names and the `gaia_dr3_` prefix for proper-motion and quality fields. The optional `A_V_fit`, `Teff_fit`, `xp_teff` and `logL_fit` columns support colour–magnitude diagnostics.
+
+### Choose a representative RV
+
+Give the velocity in km/s, positive for recession. For each star the classifier first uses a finite `systemic_rv`, then a finite `RV_mean`. If both are missing, you can pass a visit table with `--visits`. Include one row per observation with `SDSS_ID`, the visit signal-to-noise ratio (`SN_MEDIAN_ALL`), the hydrogen-line velocity (`rv_hydrogen_all_mean`) and its uncertainty (`rv_hydrogen_all_err`, km/s). Including `SPEC_FILE` lets the command detect duplicate observations.
+
+The fallback is the unweighted mean of visits with a finite velocity, **S/N > 10** and a finite **RV uncertainty < 50 km/s**. Values exactly at either limit are excluded. If no visit qualifies, the classifier uses the remaining membership evidence. Select any observing-date range in your input table. To use a different RV selection, including velocities from cross-correlation (XCSAO), supply your adopted value in `systemic_rv`.
+
+## Match the stars to published catalogues
+
+VizieR is an online collection of published astronomical catalogues. The classifier searches 14 reference tables for LMC or SMC entries within **1 arcsecond** of each star. You need access to VizieR only to obtain missing tables. [Reference catalogues and local filenames](../src/boss_stellar_pipelines/membership/rules.py)
+
+For a first download, install the optional catalogue reader from the repository root, then run the classifier. The paths below stand for your star table, the directory where you want to keep the catalogues and a new output file in an existing directory.
 
 ```bash
-boss-membership --stars my-stars.parquet --visits my-visit-rvs.parquet \
+python -m pip install '.[catalogues]'
+boss-membership --stars my-stars.parquet \
     --catalogues my-vizier-cache --fetch-catalogues --output my-membership.parquet
 ```
 
-Choose the output filename. Use a fresh path. Omit `--fetch-catalogues` for an offline run with a complete cache. Omit `--visits` if you already have a representative RV for each star, or if velocity evidence is unavailable. Add `--slim` for the same 16 columns as the parent catalogue. The default retains the evidence for checking individual classifications.
+Add `--visits my-visit-rvs.parquet` if you want the hydrogen-line fallback. For an offline run with all 14 tables already on disk, use the basic installation, point `--catalogues` to their directory and omit `--fetch-catalogues`.
 
-## Star inputs
-
-Inputs may be CSV or Parquet. Keep identifiers as text or integers to preserve their precision. Use a common identifier across stars, visits and external matches.
-
-| Columns | Meaning |
-| --- | --- |
-| `SDSS_ID`, `ra`, `dec` | Required. Coordinates in ICRS degrees, RA in [0, 360), Dec in [−90, 90]. If Gaia positions are unavailable, supply the BOSS catalogue position. |
-| `parallax`, `parallax_error`, optional `parallax_corrected` | Milliarcseconds. The corrected parallax takes precedence where supplied. |
-| `pmra`, `pmdec`, `pmra_error`, `pmdec_error`, `pmra_pmdec_corr` | Gaia DR3 proper motion and errors in mas/yr, including the cosine-of-declination factor in PMRA. The correlation is dimensionless. If both errors exist and the correlation is missing, the October convention uses zero. |
-| `astrometric_params_solved`, `visibility_periods_used`, `ruwe`, `duplicated_source` | Gaia astrometric solution and quality fields. The solved-parameter flag and proper-motion uncertainties enter the membership support. |
-| `source_id`, `phot_g_mean_mag`, `phot_bp_mean_mag`, `phot_rp_mean_mag` | Gaia identifier and photometry. The parent names `GAIA_ID`, `GAIA_G_MAG`, `GAIA_BP_MAG`, `GAIA_RP_MAG` are also accepted. |
-| `pmra_median`, `pmdec_median` | Optional median BOSS catalogue proper motions, used where Gaia motion is missing. |
-| `systemic_rv` or `RV_mean` | Optional star-level radial velocity in km/s. Positive RV is recession. |
-| `A_V_fit`, `Teff_fit`, `xp_teff`, `logL_fit` | Optional extinction, temperature and luminosity for colour–magnitude diagnostics. |
-
-The Gaia proper-motion and quality columns also accept the parent names beginning with `gaia_dr3_`. Missing measurements can leave a star ambiguous or unclassified. For reproduction, supply the same astrometry, RV definition and external catalogue snapshot as the parent sample.
-
-## Which RV enters the classification?
-
-For each star the command uses finite `systemic_rv` first, then finite `RV_mean`. If both are missing, `--visits` can supply an **unweighted arithmetic mean** of eligible hydrogen-line velocities. Provide one row per distinct observation with `SDSS_ID`, `SN_MEDIAN_ALL`, `rv_hydrogen_all_mean` and `rv_hydrogen_all_err`. Include `SPEC_FILE` to check duplicate visits.
-
-An eligible visit has finite RV and uncertainty, **S/N strictly greater than 10** and **RV uncertainty strictly below 50 km/s**. Exactly 10 and exactly 50 fail their respective cuts. Missing numbers are skipped. If no visit qualifies, the star retains a missing RV and the classifier uses its other evidence. These are the parent-release cuts. The caller selects observing dates by choosing the input visits. The package applies no calendar cut.
-
-The full output records `systemic_rv_source` and, when visits were supplied, `recovered_hydrogen_rv_n_spectra`. The HotStarsBOSS visit quality flag and its XCSAO fallback were a separate comparison. To study a different RV selection, calculate that star-level value upstream and supply it in `systemic_rv`.
-
-## External matches and decisions
-
-The catalogue path holds 14 VizieR tables. The optional downloader fills missing caches. The identifiers and expected cache filenames are in the [catalogue registry](../src/boss_stellar_pipelines/membership/rules.py). Raw tables are matched to each input star on the sky within **1 arcsecond**. An alternative is to pass `--matches my-matches.parquet` for a crossmatch that has already been completed for your sample. Supply the columns below even when the search found no matches.
+If you already crossmatched your sample, replace both catalogue options with `--matches my-matches.parquet`. Supply a row for each match and retain the columns below even if the completed search returned no matches. The classifier interprets an absent star as having no catalogue counterpart, so include every star in the search.
 
 ```text
 SDSS_ID, catalogue_name, catalogue_id, catalogue_cloud, match_sep_arcsec,
 match_radius_arcsec, catalogue_ra_column, catalogue_dec_column
 ```
 
-Use `lmc` or `smc` for the matched cloud. A missing match means the catalogue search found no neighbour for that star. An unsearched star near a Cloud can receive a different classification if you pass an empty table.
+Use `lmc` or `smc` for `catalogue_cloud`, a search radius of 1 arcsecond and the measured angular separation in arcseconds. The last two columns name the coordinate columns used in the reference table.
 
-Secure Cloud membership combines sky position (within 12° of the LMC or 8° of the SMC), compatible parallax and support from the frozen proper-motion locus, plus either RV or catalogue support. The RV windows are 150–400 km/s for the LMC and 80–250 km/s for the SMC. An RV outside those intervals supplies no positive RV support. A strong foreground parallax is above 0.25 mas with significance above 5. The rules retain ambiguous boundary cases and flag conflicting foreground and Cloud evidence.
+## Interpret the classification
 
-Use `population_label` to select `lmc`, `smc` or `galactic`. Inspect `cloud_ambiguous` and `unclassified` separately. The tier can also be `conflict` for competing strong evidence. `population_evidence` gives the reason for each label. The RV-quality pipeline can consume the output independently.
+Select your sample using `population_label` (`galactic`, `lmc` or `smc`). Read `membership_tier` and `population_evidence` alongside it. A secure Cloud assignment requires a position within 12° of the LMC centre or 8° of the SMC centre, compatible parallax and proper motion, and either catalogue or RV support. The supporting RV intervals are 150–400 km/s for the LMC and 80–250 km/s for the SMC. A parallax above 0.25 mas at greater than 5σ provides strong evidence for a Galactic foreground star.
+
+Keep `cloud_ambiguous` and `unclassified` distinct when counting members. The former indicates unresolved Cloud membership, including cases where Cloud and foreground evidence conflict. The latter indicates insufficient evidence for an assignment. The full output records the adopted RV in `systemic_rv`, its source in `systemic_rv_source` and, if visits were supplied, the number passing the cuts in `recovered_hydrogen_rv_n_spectra`. Use `--slim` for a compact 16-column classification table.

@@ -1,31 +1,27 @@
 # BOSS stellar pipelines
 
-Three tools for colleagues analysing their own reduced SDSS-V BOSS stellar spectra. This is a development snapshot. The source versions and scientific comparisons are recorded in [SOURCE_VERSIONS.json](SOURCE_VERSIONS.json) and [NOTES.md](NOTES.md).
+`boss-stellar-pipelines` normalises SDSS-V BOSS stellar spectra, assesses Galactic and Magellanic Cloud membership and detects spurious radial velocities in individual visits.
 
-| What you want to do | What you need | What you get |
-| --- | --- | --- |
-| [Normalise spectra](docs/normalisation.md) | Single-visit BOSS FITS files | Continuum, normalised flux and inverse variance on the native pixels |
-| [Assign population membership](docs/membership.md) | One row per star with coordinates, available Gaia astrometry, RV evidence and catalogue matches | Galactic, LMC, SMC, ambiguous or unclassified label with an evidence tier |
-| [Check for spurious radial velocities](docs/radial-velocities.md) | Visit spectra, previously fitted stellar velocities and their diagnostics, a visit manifest and population labels | A decision per visit, the selected RV and the reasons behind it |
+## Continuum normalisation
 
-The tools can be used separately. Membership can run before the RV checks. A colleague starting with FITS alone can immediately run normalisation and measure sky-line offsets. Stellar RV fitting and acquisition of Gaia astrometry are upstream steps.
+The pipeline fits a smooth continuum across each BOSS spectrum, masking flux spikes and artefacts from sky subtraction. Around individual broad Balmer lines, it uses neighbouring wavelength bands to keep the continuum fit from following the absorption wings. It returns the fitted continuum, normalised flux and propagated inverse variance on the original wavelength grid. [Normalisation guide](docs/normalisation.md)
 
-## Install and try it
+## Population membership
 
-Use Python 3.11 on Linux for the tested setup. From the repository directory run
+The classifier distinguishes Milky Way stars from members of the Large and Small Magellanic Clouds. It combines sky position with the available Gaia astrometry, stellar radial velocity and matches to published catalogues of Magellanic Cloud stars. Each star has a population label and a record of the evidence, including cases where the membership is ambiguous. [Membership guide](docs/membership.md)
 
-```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install .
-bash examples/run_example.sh my-boss-example
-python -m unittest discover -s tests
-```
+## Detecting spurious radial velocities
 
-Use a fresh directory name for the example. It generates two artificial observations of one star and all auxiliary tables locally. The first visit has a usable full-spectrum RV. The second has a missing full-spectrum fit and returns `indeterminate`. The example includes an intentionally empty external-match table for the simulated foreground star.
+A spurious radial velocity (RV) can mimic stellar variability between visits. The pipeline checks for poor signal or damaged pixels in the stellar absorption lines, examines the fit uncertainties and compares RVs measured from the blue arm, the red arm and both arms together. It tests for wavelength calibration errors using sky emission lines and, where measurable, shifts in Na I D absorption between visits. For each visit it records which RV, if any, is suitable for a variability analysis and why. [Radial-velocity guide](docs/radial-velocities.md)
 
-To download reference catalogues directly from VizieR, install the additional dependency with `python -m pip install '.[catalogues]'`. A local cache supports offline membership runs. Each command has a `--help` option.
+## Installation
 
-## Provenance
+The package installs from the repository root with `python -m pip install .`. It has been tested with Python 3.11 on Linux.
 
-The normaliser is drawn from HotStarsBOSS `develop`. The membership rules use the fixed May 2026 parent calibration. The spurious-RV tool uses the combined v3.2 development classifier. This repository contains adapted copies, synthetic examples and calibration constants. For the exact commit, source timestamps and file checksums, see the [version log](SOURCE_VERSIONS.json). For future imports, see the [maintenance instructions](AGENTS.md).
+## Tutorials
+
+Tutorials will be added soon.
+
+## Code provenance
+
+The original version of each pipeline is recorded in the [source version log](SOURCE_VERSIONS.json). Comparisons with the original pipelines are documented in the [validation notes](NOTES.md).
