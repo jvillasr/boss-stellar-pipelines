@@ -2,6 +2,7 @@
 
 ## 2026-11-30
 
+- Licensed the pipelines under the MIT licence and included the licence in the Python distribution.
 - Removed the standalone artificial example and retained its six-command workflow in the automated tests. Updated the RV command help to describe the measurements required from any fitting software.
 
 ## 2026-11-27 · Initial development snapshot
