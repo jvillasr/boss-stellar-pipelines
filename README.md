@@ -24,4 +24,4 @@ Tutorials will be added soon.
 
 ## Code provenance
 
-The original version of each pipeline is recorded in the [source version log](SOURCE_VERSIONS.json). Comparisons with the original pipelines are documented in the [validation notes](NOTES.md).
+The original version of each pipeline is recorded in the [source version log](SOURCE_VERSIONS.json). Comparisons with the original pipelines are documented in the [scientific validation](docs/validation.md).

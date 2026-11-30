@@ -4,3 +4,10 @@ __pycache__/
 build/
 dist/
 .venv/
+
+# Local working notes
+/AGENTS.md
+/CLAUDE.md
+/NOTES.md
+/DECISIONS.md
+/ROADMAP.md
